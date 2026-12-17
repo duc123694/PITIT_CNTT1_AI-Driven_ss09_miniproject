@@ -123,6 +123,29 @@ function cmdReturn(params) {
   };
 }
 
+function cmdOverdue() {
+  const currentToday = today();
+  const loans = readData('loans');
+  const overdueLoans = loans
+    .filter((loan) => loan.return_date === null && loan.due_date < currentToday)
+    .sort((a, b) => {
+      if (a.due_date !== b.due_date) return a.due_date.localeCompare(b.due_date);
+      return a.code.localeCompare(b.code);
+    });
+
+  if (overdueLoans.length === 0) {
+    return { code: 0, lines: ['Không có phiếu quá hạn'] };
+  }
+
+  return {
+    code: 0,
+    lines: overdueLoans.map((loan) => {
+      const lateDays = daysBetween(loan.due_date, currentToday);
+      return `${loan.code} | ${loan.book} | ${loan.reader} | hạn ${formatDate(loan.due_date)} | trễ ${lateDays} ngày`;
+    }),
+  };
+}
+
 module.exports = {
   normalizeCode,
   availableCopies,
@@ -131,4 +154,5 @@ module.exports = {
   nextLoanCode,
   cmdBorrow,
   cmdReturn,
+  cmdOverdue,
 };
