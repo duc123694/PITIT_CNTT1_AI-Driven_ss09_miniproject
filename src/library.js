@@ -146,6 +146,38 @@ function cmdOverdue() {
   };
 }
 
+function stripAccents(s) {
+  return String(s || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'd')
+    .toLowerCase();
+}
+
+function cmdSearch(params) {
+  const rawKeyword = params.slice(1).join(' ').trim();
+  if (!rawKeyword) {
+    return { code: 1, errors: ['Cách dùng: node src/app.js search <từ khóa>'] };
+  }
+
+  const needle = stripAccents(rawKeyword);
+  const books = readData('books');
+  const loans = readData('loans');
+  const matched = books.filter(
+    (b) => stripAccents(b.name).includes(needle) || stripAccents(b.author).includes(needle)
+  );
+
+  if (matched.length === 0) {
+    return { code: 0, lines: [`Không tìm thấy sách phù hợp với "${rawKeyword}"`] };
+  }
+
+  return {
+    code: 0,
+    lines: matched.map((book) => formatBookLine(book, loans)),
+  };
+}
+
 module.exports = {
   normalizeCode,
   availableCopies,
@@ -155,4 +187,6 @@ module.exports = {
   cmdBorrow,
   cmdReturn,
   cmdOverdue,
+  stripAccents,
+  cmdSearch,
 };

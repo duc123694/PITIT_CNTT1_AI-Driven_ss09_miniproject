@@ -3,6 +3,7 @@
 ## Lệnh
 - Chạy bộ test hợp đồng: `npm test`
 - Chạy thử lệnh trên bản sao dữ liệu (hôm nay 18/12/2026): `node scripts/try.js books`
+- Tìm sách không dấu theo tên/tác giả: `node scripts/try.js search mang`
 - Chạy app trực tiếp (chỉ dùng khi thử với `APP_DATA` riêng): `node src/app.js books`
 
 ## Cấu trúc thư mục

@@ -1,6 +1,6 @@
 // Thư viện câu lạc bộ đọc sách. Chạy: node src/app.js <lệnh> [tham số]
 // Hợp đồng các lệnh (kết quả in ra, câu lỗi, mã thoát): docs/contract.md.
-const { cmdBooks, cmdBorrow, cmdReturn, cmdOverdue } = require('./library');
+const { cmdBooks, cmdBorrow, cmdReturn, cmdOverdue, cmdSearch } = require('./library');
 
 const USAGE = [
   'Cách dùng:',
@@ -8,6 +8,7 @@ const USAGE = [
   '  node src/app.js borrow <mã sách> <mã bạn đọc>   tạo phiếu mượn, hạn trả sau 14 ngày',
   '  node src/app.js return <mã phiếu>               trả sách',
   '  node src/app.js overdue                         phiếu quá hạn chưa trả',
+  '  node src/app.js search <từ khóa>                tìm sách theo tên hoặc tác giả (không dấu)',
 ];
 
 // Chạy một lệnh. params: mảng chữ sau "node src/app.js", ví dụ ['borrow', 'S03', 'BD05'].
@@ -19,6 +20,7 @@ function run(params) {
   if (cmd === 'borrow') return cmdBorrow(args);
   if (cmd === 'return') return cmdReturn(args);
   if (cmd === 'overdue') return cmdOverdue();
+  if (cmd === 'search') return cmdSearch(args);
   return { code: 1, errors: USAGE };
 }
 
